@@ -10,6 +10,14 @@ This repo has automated checks that run on every commit.
 
 If any step fails, the commit is blocked with a clear message.
 
+
+
+
+
+
+
+
+
 ## What runs server-side (on every PR)
 
 - The same malware scan

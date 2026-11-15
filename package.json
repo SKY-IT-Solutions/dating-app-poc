@@ -5,12 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx tsc -b",
-    "run": "node dist/index.js",
-    "dev": "nodemon --watch src --ext ts --exec \"npx tsc -b && node dist/index.js\"",
+    "build": "node init && npx tsc -b",
+    "run": "node init && node dist/index.js",
+    "dev": "node init && nodemon --watch src --ext ts --exec \"npx tsc -b && node dist/index.js\"",
     "prepare": "husky",
     "scan:malware": "bash scripts/security/scan-malware.sh all",
-    "scan:malware:deep": "bash scripts/security/scan-malware.sh deep"
+    "scan:malware:deep": "bash scripts/security/scan-malware.sh deep",
+    "typecheck": "tsc -b",
+    "env:sync": "bash scripts/security/env-guard.sh fix",
+    "env:check": "bash scripts/security/env-guard.sh check"
   },
   "keywords": [],
   "author": "",
@@ -19,8 +22,10 @@
   "dependencies": {
     "@prisma/client": "^5.0.0",
     "bcrypt": "^5.0.1",
+    "dotenv": "^8.2.0",
     "express": "^4.17.1",
-    "jsonwebtoken": "^9.0.0"
+    "jsonwebtoken": "^9.0.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.0",

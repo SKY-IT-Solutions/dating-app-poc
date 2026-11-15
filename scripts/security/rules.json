@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "version": 2,
+  "updated": "2026-11-01",
+  "comment": "Central PolinRider rules. Rules can only ADD markers/needles/patterns and TIGHTEN thresholds; the scanner keeps a built-in baseline.",
+  "minMarkers": 22,
+  "markers": [
+    "global.i =",
+    "global.i=",
+    "global['i']",
+    "global['r']",
+    "global['!']",
+    "global['_V']",
+    "global['_t_t']",
+    "global['_t_c']",
+    "global['_t_0']",
+    "global['_R']",
+    "global['___dirname']",
+    "global['___filename']",
+    "global[_$_",
+    "var _$_",
+    "=_$_",
+    "_0x5983e1",
+    "rmcej%otb%",
+    "Cot%3t=shtP",
+    "eth.blockscout.com/api",
+    "x-payload-b64",
+    "run_loader(url,key,isBoot)",
+    "String.fromCharCode(127)"
+  ],
+  "fontNeedles": [
+    "spawn(",
+    "detached",
+    "eval(",
+    "child_process",
+    "require(",
+    "'-e'",
+    "\"-e\"",
+    "global['",
+    "global.i"
+  ],
+  "globalAssign": [
+    "global\\[\\s*['\"][^'\"\\n]{1,3}['\"]\\s*\\]\\s*=(?!=)",
+    "\\bglobal\\.[A-Za-z_]{1,2}\\s*=\\s*['\"]"
+  ],
+  "loaderScriptRegex": [
+    "(^|[\\s&;|(])node\\s+(--?\\S+\\s+)*(\\./)?(api|setup)(\\.c?js|\\.mjs)?(\\s|$|&|;)",
+    "node\\s+(\\./)?dist/setup\\.js"
+  ],
+  "thresholds": {
+    "longLine": 2000,
+    "hiddenMinLine": 500,
+    "hideGap": 40,
+    "hideLeadTabs": 15,
+    "hideLeadSpaces": 80,
+    "obfIdentifiers": 20,
+    "unicodeEscapes": 40
+  }
+}
